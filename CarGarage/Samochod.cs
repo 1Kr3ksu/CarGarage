@@ -12,15 +12,17 @@ namespace CarGarage
 
         private readonly string numerRejestracyjny;
 
-        public Samochod(string marka_, string model_, int liczbaDrzwi_, int pojemnoscSilnika_, double spalanie_, int numerRejestracyjny_)
+        public Samochod(string marka_, string model_, int liczbaDrzwi_, int pojemnoscSilnika_, double spalanie_, string numerRejestracyjny_)
         {
             marka = marka_;
             model = model_;
             liczbaDrzwi = liczbaDrzwi_;
             pojemnoscSilnika = pojemnoscSilnika_;
             spalanie = spalanie_;
-            numerRejestracyjny = numerRejestracyjny_.ToString();
+            numerRejestracyjny = numerRejestracyjny_;
         }
+
+        public string NumerRejestracyjny => numerRejestracyjny;
 
         public void WypiszInfo()
         {
