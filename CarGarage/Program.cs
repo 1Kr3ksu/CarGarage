@@ -1,6 +1,6 @@
 ﻿using CarGarage;
 
-Samochod s1 = new Samochod("Fiat", "126p", 2, 650, 6.0);
+Samochod s1 = new Samochod("Fiat", "126p", 2, 650, 6.0 );
 Samochod s2 = new Samochod("Syrena", "105", 2, 800, 7.6);
 
 Garaz g1 = new Garaz();
