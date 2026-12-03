@@ -1,13 +1,12 @@
 using System;
-using System.Collections.Generic;
 
 namespace CarGarage
 {
     internal class Osoba
     {
         private const int MaksymalnaLiczbaSamochodow = 3;
-        private readonly List<string> numeryRejestracyjne = new();
-        private readonly List<Samochod> samochody = new();
+        private readonly string?[] numeryRejestracyjne = new string?[MaksymalnaLiczbaSamochodow];
+        private readonly Samochod?[] samochody = new Samochod?[MaksymalnaLiczbaSamochodow];
 
         private string imie;
         private string nazwisko;
@@ -58,8 +57,15 @@ namespace CarGarage
                 return;
             }
 
-            numeryRejestracyjne.Add(numerRejestracyjny);
-            liczbaSamochodow++;
+            for (int i = 0; i < numeryRejestracyjne.Length; i++)
+            {
+                if (numeryRejestracyjne[i] is null)
+                {
+                    numeryRejestracyjne[i] = numerRejestracyjny;
+                    liczbaSamochodow++;
+                    return;
+                }
+            }
         }
 
         public void DodajSamochod(Samochod samochod)
@@ -70,27 +76,55 @@ namespace CarGarage
                 return;
             }
 
-            samochody.Add(samochod);
-            liczbaSamochodow++;
+            for (int i = 0; i < samochody.Length; i++)
+            {
+                if (samochody[i] is null)
+                {
+                    samochody[i] = samochod;
+                    liczbaSamochodow++;
+                    return;
+                }
+            }
         }
 
         public void UsunSamochod(string numerRejestracyjny)
         {
-            if (numeryRejestracyjne.Remove(numerRejestracyjny))
+            for (int i = 0; i < numeryRejestracyjne.Length; i++)
             {
-                liczbaSamochodow--;
-                return;
+                if (numeryRejestracyjne[i] == numerRejestracyjny)
+                {
+                    numeryRejestracyjne[i] = null;
+                    liczbaSamochodow--;
+                    return;
+                }
             }
 
-            Samochod? samochod = samochody.Find(s => s.NumerRejestracyjny == numerRejestracyjny);
-            if (samochod is not null)
+            for (int i = 0; i < samochody.Length; i++)
             {
-                samochody.Remove(samochod);
-                liczbaSamochodow--;
-                return;
+                if (samochody[i]?.NumerRejestracyjny == numerRejestracyjny)
+                {
+                    samochody[i] = null;
+                    liczbaSamochodow--;
+                    return;
+                }
             }
 
             Console.WriteLine($"Nie znaleziono samochodu o numerze {numerRejestracyjny}.");
+        }
+
+        public void UsunSamochod(Samochod samochod)
+        {
+            for (int i = 0; i < samochody.Length; i++)
+            {
+                if (samochody[i] == samochod)
+                {
+                    samochody[i] = null;
+                    liczbaSamochodow--;
+                    return;
+                }
+            }
+
+            Console.WriteLine("Nie znaleziono podanego samochodu.");
         }
 
         public void WypiszInfo()
@@ -100,14 +134,17 @@ namespace CarGarage
             Console.WriteLine($"Adres zamieszkania: {adresZamieszkania}");
             Console.WriteLine("Posiadane samochody:");
 
-            foreach (string numerRejestracyjny in numeryRejestracyjne)
+            foreach (string? numerRejestracyjny in numeryRejestracyjne)
             {
-                Console.WriteLine($"Numer rejestracyjny: {numerRejestracyjny}");
+                if (numerRejestracyjny is not null)
+                {
+                    Console.WriteLine($"Numer rejestracyjny: {numerRejestracyjny}");
+                }
             }
 
-            foreach (Samochod samochod in samochody)
+            foreach (Samochod? samochod in samochody)
             {
-                samochod.WypiszInfo();
+                samochod?.WypiszInfo();
             }
         }
     }
