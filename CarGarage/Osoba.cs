@@ -5,7 +5,6 @@ namespace CarGarage
     internal class Osoba
     {
         private const int MaksymalnaLiczbaSamochodow = 3;
-        private readonly string?[] numeryRejestracyjne = new string?[MaksymalnaLiczbaSamochodow];
         private readonly Samochod?[] samochody = new Samochod?[MaksymalnaLiczbaSamochodow];
 
         private string imie;
@@ -57,11 +56,11 @@ namespace CarGarage
                 return;
             }
 
-            for (int i = 0; i < numeryRejestracyjne.Length; i++)
+            for (int i = 0; i < samochody.Length; i++)
             {
-                if (numeryRejestracyjne[i] is null)
+                if (samochody[i] is null)
                 {
-                    numeryRejestracyjne[i] = numerRejestracyjny;
+                    samochody[i] = new Samochod(numerRejestracyjny);
                     liczbaSamochodow++;
                     return;
                 }
@@ -89,16 +88,6 @@ namespace CarGarage
 
         public void UsunSamochod(string numerRejestracyjny)
         {
-            for (int i = 0; i < numeryRejestracyjne.Length; i++)
-            {
-                if (numeryRejestracyjne[i] == numerRejestracyjny)
-                {
-                    numeryRejestracyjne[i] = null;
-                    liczbaSamochodow--;
-                    return;
-                }
-            }
-
             for (int i = 0; i < samochody.Length; i++)
             {
                 if (samochody[i]?.NumerRejestracyjny == numerRejestracyjny)
@@ -134,17 +123,12 @@ namespace CarGarage
             Console.WriteLine($"Adres zamieszkania: {adresZamieszkania}");
             Console.WriteLine("Posiadane samochody:");
 
-            foreach (string? numerRejestracyjny in numeryRejestracyjne)
-            {
-                if (numerRejestracyjny is not null)
-                {
-                    Console.WriteLine($"Numer rejestracyjny: {numerRejestracyjny}");
-                }
-            }
-
             foreach (Samochod? samochod in samochody)
             {
-                samochod?.WypiszInfo();
+                if (samochod is not null)
+                {
+                    Console.WriteLine($"Numer rejestracyjny: {samochod.NumerRejestracyjny}");
+                }
             }
         }
     }
