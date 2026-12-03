@@ -12,12 +12,14 @@ namespace CarGarage
         private string imie;
         private string nazwisko;
         private string adresZamieszkania;
+        private int liczbaSamochodow;
 
         public Osoba()
         {
             imie = "nieznane";
             nazwisko = "nieznane";
             adresZamieszkania = "nieznany";
+            liczbaSamochodow = 0;
         }
 
         public Osoba(string imie_, string nazwisko_, string adresZamieszkania_)
@@ -25,6 +27,7 @@ namespace CarGarage
             imie = imie_;
             nazwisko = nazwisko_;
             adresZamieszkania = adresZamieszkania_;
+            liczbaSamochodow = 0;
         }
 
         public string Imie
@@ -45,7 +48,7 @@ namespace CarGarage
             set => adresZamieszkania = value;
         }
 
-        public int LiczbaSamochodow => numeryRejestracyjne.Count + samochody.Count;
+        public int LiczbaSamochodow => liczbaSamochodow;
 
         public void DodajSamochod(string numerRejestracyjny)
         {
@@ -56,6 +59,7 @@ namespace CarGarage
             }
 
             numeryRejestracyjne.Add(numerRejestracyjny);
+            liczbaSamochodow++;
         }
 
         public void DodajSamochod(Samochod samochod)
@@ -67,12 +71,14 @@ namespace CarGarage
             }
 
             samochody.Add(samochod);
+            liczbaSamochodow++;
         }
 
         public void UsunSamochod(string numerRejestracyjny)
         {
             if (numeryRejestracyjne.Remove(numerRejestracyjny))
             {
+                liczbaSamochodow--;
                 return;
             }
 
@@ -80,6 +86,7 @@ namespace CarGarage
             if (samochod is not null)
             {
                 samochody.Remove(samochod);
+                liczbaSamochodow--;
                 return;
             }
 
